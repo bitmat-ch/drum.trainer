@@ -22,7 +22,7 @@ services:
       retries: 10
 
   backend:
-    image: ghcr.io/schms27/drum-trainer-backend:${DRUM_TRAINER_VERSION:-latest}
+    image: ghcr.io/bitmat-ch/drum-trainer-backend:${DRUM_TRAINER_VERSION:-latest}
     restart: unless-stopped
     depends_on:
       postgres:
@@ -47,7 +47,7 @@ services:
       retries: 5
 
   frontend:
-    image: ghcr.io/schms27/drum-trainer-frontend:${DRUM_TRAINER_VERSION:-latest}
+    image: ghcr.io/bitmat-ch/drum-trainer-frontend:${DRUM_TRAINER_VERSION:-latest}
     restart: unless-stopped
     depends_on:
       - backend

@@ -9,8 +9,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/schms27/drum.trainer/actions/workflows/docker.yml?query=branch%3Amain"><img src="https://github.com/schms27/drum.trainer/actions/workflows/docker.yml/badge.svg?branch=main" alt="Build status on main"></a>
-  <a href="https://github.com/schms27/drum.trainer/releases/latest"><img src="https://badgen.net/github/release/schms27/drum.trainer" alt="Latest release"></a>
+  <a href="https://github.com/bitmat-ch/drum.trainer/actions/workflows/docker.yml?query=branch%3Amain"><img src="https://github.com/bitmat-ch/drum.trainer/actions/workflows/docker.yml/badge.svg?branch=main" alt="Build status on main"></a>
+  <a href="https://github.com/bitmat-ch/drum.trainer/releases/latest"><img src="https://badgen.net/github/release/bitmat-ch/drum.trainer" alt="Latest release"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license"></a>
   <a href="https://ko-fi.com/schms27"><img src="https://img.shields.io/badge/Ko--fi-support%20the%20project-FF5E5B?logo=ko-fi&logoColor=white" alt="Support on Ko-fi"></a>
 </p>
@@ -223,6 +223,8 @@ None. The frontend is a static single-page app served by nginx; all configuratio
 |---|---|---|---|
 | `DRUM_TRAINER_VERSION` | No | `latest` | Image tag for both the backend and frontend images, e.g. `1.2.3`. Pin this in production. |
 
+Images up to version 0.6.0 were published as `ghcr.io/schms27/drum-trainer-backend` and `ghcr.io/schms27/drum-trainer-frontend`, before the project moved to the bitmat-ch organization. They stay available there; newer versions are only published under `ghcr.io/bitmat-ch/`.
+
 ---
 
 ## Local Development
@@ -290,8 +292,8 @@ The [Release workflow](.github/workflows/release.yml):
 1. Runs all tests.
 2. Picks the next version from the commits since the last release, using [git-cliff](https://git-cliff.org) and [`cliff.toml`](cliff.toml): commits starting with *Add*, *Implement*, *Support*, … bump the minor version, a commit containing *BREAKING* bumps the major version, everything else bumps the patch version. Choose `patch`, `minor` or `major` in the run form to override.
 3. Regenerates [`CHANGELOG.md`](CHANGELOG.md), commits it to `main` and tags the commit (e.g. `v1.2.3`).
-4. Creates a [GitHub Release](https://github.com/schms27/drum.trainer/releases) with the notes for that version.
-5. Builds and pushes versioned images to the GitHub Container Registry (`ghcr.io/schms27/drum-trainer-backend` and `ghcr.io/schms27/drum-trainer-frontend`).
+4. Creates a [GitHub Release](https://github.com/bitmat-ch/drum.trainer/releases) with the notes for that version.
+5. Builds and pushes versioned images to the GitHub Container Registry (`ghcr.io/bitmat-ch/drum-trainer-backend` and `ghcr.io/bitmat-ch/drum-trainer-frontend`).
 
 Release notes are built from commit subjects, so a clear first line ("Add count-in before recording", "Fix tom mapping") is all that's needed. Preview what the next release would contain:
 
