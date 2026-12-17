@@ -10,7 +10,7 @@ A browser-based drum training application. Users upload MIDI files as target tra
 
 | Layer | Technology |
 |-------|-----------|
-| Frontend framework | SvelteKit 2 + Svelte 5 + TypeScript |
+| Frontend framework | SvelteKit 3 + Svelte 5 + TypeScript |
 | Styling | Tailwind CSS v4 |
 | Charts | D3 v7 (SVG histogram + timeline) |
 | MIDI in browser | Web MIDI API (`navigator.requestMIDIAccess`) — Chrome/Edge only |
@@ -59,8 +59,7 @@ drum.trainer/
 │       └── session.go              # Session, ScoreResult, InstrumentBreakdown structs
 └── frontend/
     ├── package.json
-    ├── svelte.config.js
-    ├── vite.config.ts              # Vite proxy: /api/* → localhost:8080
+    ├── vite.config.ts              # SvelteKit options; Vite proxy: /api/* → localhost:8080
     ├── tsconfig.json
     ├── static/
     │   └── favicon.ico
@@ -286,11 +285,11 @@ The SPA is installable and works in a tab as before; nothing here changes the AP
 | Piece | Where | What it does |
 |---|---|---|
 | Manifest + icons | `frontend/static/manifest.webmanifest`, `static/icons/` | Standalone display, icons (incl. maskable), shortcuts, `file_handlers` for `.mid`, `share_target` |
-| Service worker | `frontend/src/service-worker.ts`, routing in `$lib/pwa/sw-routing.ts` | Precaches the build; `/_app/immutable/` and static files cache-first; navigations network-first with the cached shell as offline fallback; **`/api` and non-GET requests are never touched** (OAuth, uploads, audio) |
-| Updates | `kit.version.pollInterval` in `svelte.config.js`, `UpdateNotice.svelte` | Polls `/_app/version.json` every 5 min and offers "Reload" (hidden during a take) |
-| Incoming files | `$lib/pwa/incoming-file.ts` | Desktop `launchQueue` (root layout) and Android shares (service worker, `POST /share-target`) park the file in the `incoming-files` cache; the library page uploads it, also after a sign-in redirect |
+| Service worker | `frontend/src/service-worker/index.ts` (own tsconfig), routing in `#lib/pwa/sw-routing.ts` | Precaches the build; `/_app/immutable/` and static files cache-first; navigations network-first with the cached shell as offline fallback; **`/api` and non-GET requests are never touched** (OAuth, uploads, audio) |
+| Updates | `version.pollInterval` in `vite.config.ts`, `UpdateNotice.svelte` | Checks `/_app/version.json` every 5 min and when the window regains focus, and offers "Reload" (hidden during a take) |
+| Incoming files | `#lib/pwa/incoming-file.ts` | Desktop `launchQueue` (root layout) and Android shares (service worker, `POST /share-target`) park the file in the `incoming-files` cache; the library page uploads it, also after a sign-in redirect |
 | Offline | `apiFetch` (status 0 `ApiError`), `+layout.ts`, `hooks.client.ts`, `+error.svelte`, `OfflineBanner.svelte` | No redirect to `/login` when offline; an offline page with Try again; unsaved takes are kept on the session page |
-| Screen | `$lib/wake-lock.ts` | Screen Wake Lock while the practice page is open (setting in the recording options) |
+| Screen | `#lib/wake-lock.ts` | Screen Wake Lock while the practice page is open (setting in the recording options) |
 
 nginx (`frontend/nginx.conf`) serves the manifest as `application/manifest+json`, never caches `service-worker.js` or `index.html`, and redirects a `POST /share-target` that reaches it (no service worker yet) to `/`.
 

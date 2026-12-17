@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { formatPercent } from '$lib/score-format';
-	import { describeTempo, tempoKind } from '$lib/tempo';
+	import { formatPercent } from '#lib/score-format.ts';
+	import { describeTempo, tempoKind } from '#lib/tempo.ts';
 
 	// Notes hit per take over time. `takes` must be oldest first.
 	let {

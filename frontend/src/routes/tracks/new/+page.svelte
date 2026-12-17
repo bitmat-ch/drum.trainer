@@ -1,12 +1,12 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
 	import { PencilRuler } from '@lucide/svelte';
-	import { createBlankTrack } from '$lib/api/tracks';
-	import { PATTERNS, patternNotes, type PatternId } from '$lib/editor/patterns';
-	import PageHeader from '$lib/components/ui/PageHeader.svelte';
-	import Card from '$lib/components/ui/Card.svelte';
-	import Button from '$lib/components/ui/Button.svelte';
-	import Notice from '$lib/components/ui/Notice.svelte';
+	import { createBlankTrack } from '#lib/api/tracks.ts';
+	import { PATTERNS, patternNotes, type PatternId } from '#lib/editor/patterns.ts';
+	import PageHeader from '#lib/components/ui/PageHeader.svelte';
+	import Card from '#lib/components/ui/Card.svelte';
+	import Button from '#lib/components/ui/Button.svelte';
+	import Notice from '#lib/components/ui/Notice.svelte';
 
 	let name = $state('');
 	let bpm = $state(100);

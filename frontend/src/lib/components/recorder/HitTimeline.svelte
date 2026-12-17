@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { ZoomIn, ZoomOut, Radio } from '@lucide/svelte';
-	import type { NoteEvent } from '$lib/types/track';
-	import type { RecordedHit } from '$lib/types/session';
-	import { GM_GROUP, LANES } from '$lib/drums';
+	import type { NoteEvent } from '#lib/types/track.ts';
+	import type { RecordedHit } from '#lib/types/session.ts';
+	import { GM_GROUP, LANES } from '#lib/drums.ts';
 
 	// SVG coordinate space — matches the results TimelineView so the two look identical.
 	const SVG_W = 680;

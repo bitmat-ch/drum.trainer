@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { ScoreResult } from '$lib/types/session';
+	import type { ScoreResult } from '#lib/types/session.ts';
 	import {
 		describeTiming,
 		formatOffset,
@@ -7,7 +7,7 @@
 		hitRateTone,
 		timingTone,
 		toneText
-	} from '$lib/score-format';
+	} from '#lib/score-format.ts';
 
 	let {
 		score,

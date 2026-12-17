@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { Monitor, Moon, Sun } from '@lucide/svelte';
-	import { theme, type ThemePreference } from '$lib/theme.svelte';
+	import { theme, type ThemePreference } from '#lib/theme.svelte.ts';
 
 	const options: { value: ThemePreference; label: string }[] = [
 		{ value: 'system', label: 'Use system theme' },

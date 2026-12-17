@@ -3,28 +3,28 @@
 	import { beforeNavigate, goto } from '$app/navigation';
 	import { page } from '$app/state';
 	import { Gauge, RotateCcw } from '@lucide/svelte';
-	import MidiDeviceSelector from '$lib/components/recorder/MidiDeviceSelector.svelte';
-	import PadCheck from '$lib/components/recorder/PadCheck.svelte';
-	import CalibrateDialog from '$lib/components/recorder/CalibrateDialog.svelte';
-	import RecordingControls from '$lib/components/recorder/RecordingControls.svelte';
-	import MixerControls from '$lib/components/session/MixerControls.svelte';
-	import PlayButton from '$lib/components/PlayButton.svelte';
-	import Metronome from '$lib/components/Metronome.svelte';
-	import { submitSession } from '$lib/api/sessions';
-	import { setPracticeBpm, setTrackMix } from '$lib/api/tracks';
-	import { setKitMix } from '$lib/api/kits';
-	import { levelToGain, resolveMix } from '$lib/audio/mix';
-	import { sessionMix } from '$lib/audio/session-mix.svelte';
-	import { pilotAudioUrl } from '$lib/api/pilots';
-	import { PilotPlayer } from '$lib/audio/PilotPlayer';
-	import PageHeader from '$lib/components/ui/PageHeader.svelte';
-	import Card from '$lib/components/ui/Card.svelte';
-	import Notice from '$lib/components/ui/Notice.svelte';
-	import Button from '$lib/components/ui/Button.svelte';
-	import { INSTRUMENTS } from '$lib/drums';
-	import { practiceSettings } from '$lib/practice-settings.svelte';
-	import { kitInstrument } from '$lib/api/kits';
-	import type { RecordedHit } from '$lib/types/session';
+	import MidiDeviceSelector from '#lib/components/recorder/MidiDeviceSelector.svelte';
+	import PadCheck from '#lib/components/recorder/PadCheck.svelte';
+	import CalibrateDialog from '#lib/components/recorder/CalibrateDialog.svelte';
+	import RecordingControls from '#lib/components/recorder/RecordingControls.svelte';
+	import MixerControls from '#lib/components/session/MixerControls.svelte';
+	import PlayButton from '#lib/components/PlayButton.svelte';
+	import Metronome from '#lib/components/Metronome.svelte';
+	import { submitSession } from '#lib/api/sessions.ts';
+	import { setPracticeBpm, setTrackMix } from '#lib/api/tracks.ts';
+	import { setKitMix } from '#lib/api/kits.ts';
+	import { levelToGain, resolveMix } from '#lib/audio/mix.ts';
+	import { sessionMix } from '#lib/audio/session-mix.svelte.ts';
+	import { pilotAudioUrl } from '#lib/api/pilots.ts';
+	import { PilotPlayer } from '#lib/audio/PilotPlayer.ts';
+	import PageHeader from '#lib/components/ui/PageHeader.svelte';
+	import Card from '#lib/components/ui/Card.svelte';
+	import Notice from '#lib/components/ui/Notice.svelte';
+	import Button from '#lib/components/ui/Button.svelte';
+	import { INSTRUMENTS } from '#lib/drums.ts';
+	import { practiceSettings } from '#lib/practice-settings.svelte.ts';
+	import { kitInstrument } from '#lib/api/kits.ts';
+	import type { RecordedHit } from '#lib/types/session.ts';
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
@@ -163,7 +163,7 @@
 	let submitError = $state('');
 	let recordingActive = $state(false);
 	let calibrateOpen = $state(false);
-	let activeMetronome = $state<import('$lib/midi/metronome').Metronome | null>(null);
+	let activeMetronome = $state<import('#lib/midi/metronome.ts').Metronome | null>(null);
 	// A ?bpm= link (e.g. "Try slower" on the results page) overrides the saved tempo.
 	const requestedBpm = Number(page.url.searchParams.get('bpm'));
 	let currentBpm = $state(
@@ -230,7 +230,8 @@
 		}
 	}
 
-	beforeNavigate(({ cancel, type }) => {
+	beforeNavigate(({ cancel, type, shallow }) => {
+		if (shallow && type === 'goto') return;
 		if (!unsavedTake) return;
 		const message = 'Your last take has not been saved yet. Leave and lose it?';
 		// A page unload shows the browser's own prompt; in-app links ask here.

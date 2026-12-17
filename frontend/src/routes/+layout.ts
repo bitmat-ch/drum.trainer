@@ -5,8 +5,8 @@ export const ssr = false;
 
 import { redirect } from '@sveltejs/kit';
 import type { LayoutLoad } from './$types';
-import { fetchCurrentUser } from '$lib/api/auth';
-import { ApiError, isNetworkError } from '$lib/api/client';
+import { fetchCurrentUser } from '#lib/api/auth.ts';
+import { ApiError, isNetworkError } from '#lib/api/client.ts';
 
 export const load: LayoutLoad = async ({ url }) => {
 	// The login page is public — skip the auth check to avoid an infinite redirect.

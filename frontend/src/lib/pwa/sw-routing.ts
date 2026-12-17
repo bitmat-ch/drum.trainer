@@ -1,4 +1,4 @@
-// Request routing for the service worker (src/service-worker.ts), kept as a
+// Request routing for the service worker (src/service-worker/index.ts), kept as a
 // pure function so it can be unit-tested.
 //
 // - cache-first:   content-hashed build output and the precached static files
@@ -19,7 +19,7 @@ export type RouteInput = {
 	mode: RequestMode;
 	/** The service worker's own origin. */
 	origin: string;
-	/** Paths of the precached static files (`files` from $service-worker). */
+	/** Paths of the precached static files (static files from $app/manifest). */
 	staticFiles: ReadonlySet<string>;
 };
 

@@ -1,4 +1,4 @@
-import type { PublicTrack, RightsBasis, SharedTrack, SharedVisibility } from '$lib/types/track';
+import type { PublicTrack, RightsBasis, SharedTrack, SharedVisibility } from '#lib/types/track.ts';
 import { apiFetch } from './client';
 
 export interface ShareState {

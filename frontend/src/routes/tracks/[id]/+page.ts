@@ -1,7 +1,7 @@
 import { error } from '@sveltejs/kit';
-import { getTrack } from '$lib/api/tracks';
-import { listPilots } from '$lib/api/pilots';
-import { listSessions } from '$lib/api/sessions';
+import { getTrack } from '#lib/api/tracks.ts';
+import { listPilots } from '#lib/api/pilots.ts';
+import { listSessions } from '#lib/api/sessions.ts';
 import type { PageLoad } from './$types';
 
 export const load: PageLoad = async ({ params }) => {

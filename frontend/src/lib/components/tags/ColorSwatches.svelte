@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { Check } from '@lucide/svelte';
-	import { TAG_COLOR_KEYS, tagHue } from '$lib/tag-colors';
+	import { TAG_COLOR_KEYS, tagHue } from '#lib/tag-colors.ts';
 
 	let { value = $bindable('teal'), label = 'Colour' }: { value?: string; label?: string } = $props();
 </script>

@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { Trash, Upload } from '@lucide/svelte';
-	import { uploadPilot, deletePilot, type PilotTrack } from '$lib/api/pilots';
-	import Button from '$lib/components/ui/Button.svelte';
-	import Notice from '$lib/components/ui/Notice.svelte';
+	import { uploadPilot, deletePilot, type PilotTrack } from '#lib/api/pilots.ts';
+	import Button from '#lib/components/ui/Button.svelte';
+	import Notice from '#lib/components/ui/Notice.svelte';
 
 	// Backing tracks ("pilot tracks" in the API): audio that plays along while recording.
 	let { trackId, items = $bindable([]) }: { trackId: number; items?: PilotTrack[] } = $props();

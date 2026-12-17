@@ -1,11 +1,11 @@
 <script lang="ts">
 	import { Plus } from '@lucide/svelte';
-	import { createTag, listTags, setTrackTags, type Tag } from '$lib/api/tags';
-	import type { TagRef } from '$lib/types/track';
+	import { createTag, listTags, setTrackTags, type Tag } from '#lib/api/tags.ts';
+	import type { TagRef } from '#lib/types/track.ts';
 	import TagChip from './TagChip.svelte';
 	import ColorSwatches from './ColorSwatches.svelte';
-	import Button from '$lib/components/ui/Button.svelte';
-	import { TAG_COLOR_KEYS } from '$lib/tag-colors';
+	import Button from '#lib/components/ui/Button.svelte';
+	import { TAG_COLOR_KEYS } from '#lib/tag-colors.ts';
 
 	// The tags on one track: remove with the chip's ×, add an existing tag or
 	// create a new one from the typed text.

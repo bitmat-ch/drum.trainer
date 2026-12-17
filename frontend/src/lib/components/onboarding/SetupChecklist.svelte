@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { CircleCheck, CircleAlert, CircleDashed } from '@lucide/svelte';
-	import { midiSupported, watchDevices } from '$lib/midi/input';
-	import { listMidiInputs } from '$lib/midi/recorder';
+	import { midiSupported, watchDevices } from '#lib/midi/input.ts';
+	import { listMidiInputs } from '#lib/midi/recorder.ts';
 
 	// First-run check of everything recording needs, with how to fix each item.
 	type Status = 'ok' | 'problem' | 'pending';

@@ -1,5 +1,5 @@
 import { error } from '@sveltejs/kit';
-import { listReports, type ReportStatus } from '$lib/api/reports';
+import { listReports, type ReportStatus } from '#lib/api/reports.ts';
 import type { PageLoad } from './$types';
 
 const STATUSES: ReportStatus[] = ['open', 'actioned', 'rejected'];

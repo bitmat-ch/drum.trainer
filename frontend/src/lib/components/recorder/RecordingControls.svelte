@@ -1,18 +1,18 @@
 <script lang="ts">
 	import { CircleDot, Square, RotateCcw } from '@lucide/svelte';
-	import { createRecorder, type Recorder } from '$lib/midi/recorder';
-	import { createMetronome, type Metronome } from '$lib/midi/metronome';
-	import { metronomeGain } from '$lib/audio/session-mix.svelte';
-	import { audioTimeToPerfMs } from '$lib/midi/timing';
-	import { practiceSettings, type StartMode } from '$lib/practice-settings.svelte';
-	import { focusMode } from '$lib/focus.svelte';
-	import { holdScreenWakeLock } from '$lib/wake-lock';
-	import type { RecordedHit } from '$lib/types/session';
-	import type { NoteEvent } from '$lib/types/track';
+	import { createRecorder, type Recorder } from '#lib/midi/recorder.ts';
+	import { createMetronome, type Metronome } from '#lib/midi/metronome.ts';
+	import { metronomeGain } from '#lib/audio/session-mix.svelte.ts';
+	import { audioTimeToPerfMs } from '#lib/midi/timing.ts';
+	import { practiceSettings, type StartMode } from '#lib/practice-settings.svelte.ts';
+	import { focusMode } from '#lib/focus.svelte.ts';
+	import { holdScreenWakeLock } from '#lib/wake-lock.ts';
+	import type { RecordedHit } from '#lib/types/session.ts';
+	import type { NoteEvent } from '#lib/types/track.ts';
 	import LiveEventFeed from './LiveEventFeed.svelte';
 	import HitTimeline from './HitTimeline.svelte';
-	import Button from '$lib/components/ui/Button.svelte';
-	import Notice from '$lib/components/ui/Notice.svelte';
+	import Button from '#lib/components/ui/Button.svelte';
+	import Notice from '#lib/components/ui/Notice.svelte';
 
 	let {
 		deviceId,

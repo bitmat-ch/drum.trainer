@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { ArrowRight } from '@lucide/svelte';
-	import { NAMED_NOTES, drumGroup, noteLabel } from '$lib/drums';
-	import { applyNoteActions, countByNote, type EditorNote, type NoteAction } from '$lib/editor/notes';
-	import Button from '$lib/components/ui/Button.svelte';
+	import { NAMED_NOTES, drumGroup, noteLabel } from '#lib/drums.ts';
+	import { applyNoteActions, countByNote, type EditorNote, type NoteAction } from '#lib/editor/notes.ts';
+	import Button from '#lib/components/ui/Button.svelte';
 
 	// Replace or delete every hit of a note number across the whole track,
 	// e.g. to play a song on a smaller kit. Shows the result before applying.

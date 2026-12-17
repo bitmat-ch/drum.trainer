@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { page } from '$app/state';
 	import { Check, Copy, Globe, Link2, RefreshCw, Settings2 } from '@lucide/svelte';
-	import Button from '$lib/components/ui/Button.svelte';
-	import Notice from '$lib/components/ui/Notice.svelte';
+	import Button from '#lib/components/ui/Button.svelte';
+	import Notice from '#lib/components/ui/Notice.svelte';
 	import {
 		LISTABLE_RIGHTS,
 		RIGHTS_LABELS,
@@ -10,8 +10,8 @@
 		shareTrack,
 		shareUrl,
 		unshareTrack
-	} from '$lib/api/sharing';
-	import type { RightsBasis, SharedVisibility, Track } from '$lib/types/track';
+	} from '#lib/api/sharing.ts';
+	import type { RightsBasis, SharedVisibility, Track } from '#lib/types/track.ts';
 
 	let {
 		open = $bindable(false),

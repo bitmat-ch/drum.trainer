@@ -2,12 +2,12 @@
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
 	import { Flag, LibraryBig, Play } from '@lucide/svelte';
-	import { copySharedTrack } from '$lib/api/sharing';
-	import PageHeader from '$lib/components/ui/PageHeader.svelte';
-	import Card from '$lib/components/ui/Card.svelte';
-	import Button from '$lib/components/ui/Button.svelte';
-	import SharePreview from '$lib/components/tracks/SharePreview.svelte';
-	import { INSTRUMENTS } from '$lib/drums';
+	import { copySharedTrack } from '#lib/api/sharing.ts';
+	import PageHeader from '#lib/components/ui/PageHeader.svelte';
+	import Card from '#lib/components/ui/Card.svelte';
+	import Button from '#lib/components/ui/Button.svelte';
+	import SharePreview from '#lib/components/tracks/SharePreview.svelte';
+	import { INSTRUMENTS } from '#lib/drums.ts';
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();

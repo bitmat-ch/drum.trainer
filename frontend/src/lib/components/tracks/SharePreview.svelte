@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { LANES } from '$lib/drums';
-	import type { NoteEvent } from '$lib/types/track';
+	import { LANES } from '#lib/drums.ts';
+	import type { NoteEvent } from '#lib/types/track.ts';
 
 	let {
 		notes,

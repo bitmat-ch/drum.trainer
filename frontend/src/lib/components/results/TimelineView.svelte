@@ -1,7 +1,7 @@
 <script lang="ts">
-	import type { MatchedHit, GhostHit, InstrumentBreakdown } from '$lib/types/session';
-	import type { NoteEvent } from '$lib/types/track';
-	import { timingTone, toneColor, formatOffset, ON_TIME_MS, CLOSE_MS } from '$lib/score-format';
+	import type { MatchedHit, GhostHit, InstrumentBreakdown } from '#lib/types/session.ts';
+	import type { NoteEvent } from '#lib/types/track.ts';
+	import { timingTone, toneColor, formatOffset, ON_TIME_MS, CLOSE_MS } from '#lib/score-format.ts';
 
 	let {
 		targetNotes,

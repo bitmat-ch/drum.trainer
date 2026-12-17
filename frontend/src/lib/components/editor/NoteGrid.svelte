@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { noteLabel } from '$lib/drums';
-	import { snap, type EditorNote } from '$lib/editor/notes';
+	import { noteLabel } from '#lib/drums.ts';
+	import { snap, type EditorNote } from '#lib/editor/notes.ts';
 
 	// Drum grid: one row per note number, time left to right. Click an empty
 	// cell to add a hit, click a hit to remove it, shift-click to select it,

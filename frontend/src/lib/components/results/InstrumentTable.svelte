@@ -1,6 +1,6 @@
 <script lang="ts">
-	import type { InstrumentBreakdown } from '$lib/types/session';
-	import { formatOffset, formatPercent, hitRateTone, timingTone, toneText } from '$lib/score-format';
+	import type { InstrumentBreakdown } from '#lib/types/session.ts';
+	import { formatOffset, formatPercent, hitRateTone, timingTone, toneText } from '#lib/score-format.ts';
 
 	let { breakdown }: { breakdown: InstrumentBreakdown[] } = $props();
 </script>

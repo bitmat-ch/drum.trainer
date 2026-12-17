@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { X } from '@lucide/svelte';
-	import { chipStyle } from '$lib/tag-colors';
-	import type { TagRef } from '$lib/types/track';
+	import { chipStyle } from '#lib/tag-colors.ts';
+	import type { TagRef } from '#lib/types/track.ts';
 
 	let { tag, onRemove }: { tag: Pick<TagRef, 'name' | 'color'>; onRemove?: () => void } = $props();
 </script>

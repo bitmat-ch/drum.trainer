@@ -1,4 +1,4 @@
-import type { RecordedHit } from '$lib/types/session';
+import type { RecordedHit } from '#lib/types/session.ts';
 import { getMidiAccess, midiSupported, parseNoteOn } from './input';
 
 export interface MidiDevice {

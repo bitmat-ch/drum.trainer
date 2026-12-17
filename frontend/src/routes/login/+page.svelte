@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import { loginUrl } from '$lib/api/auth';
-	import '$lib/theme.svelte';
+	import { loginUrl } from '#lib/api/auth.ts';
+	import '#lib/theme.svelte.ts';
 
 	const errorMessages: Record<string, string> = {
 		state_mismatch: 'Login attempt expired or was tampered with. Please try again.',

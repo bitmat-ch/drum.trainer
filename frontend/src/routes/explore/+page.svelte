@@ -1,11 +1,11 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
 	import { Clock, Gauge, LibraryBig, Search } from '@lucide/svelte';
-	import { getExplore } from '$lib/api/sharing';
-	import PageHeader from '$lib/components/ui/PageHeader.svelte';
-	import Button from '$lib/components/ui/Button.svelte';
-	import EmptyState from '$lib/components/ui/EmptyState.svelte';
-	import type { PublicTrack } from '$lib/types/track';
+	import { getExplore } from '#lib/api/sharing.ts';
+	import PageHeader from '#lib/components/ui/PageHeader.svelte';
+	import Button from '#lib/components/ui/Button.svelte';
+	import EmptyState from '#lib/components/ui/EmptyState.svelte';
+	import type { PublicTrack } from '#lib/types/track.ts';
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
@@ -46,7 +46,7 @@
 
 	function submitSearch(e: SubmitEvent) {
 		e.preventDefault();
-		goto(href(search.trim(), data.sort), { keepFocus: true, noScroll: true });
+		goto(href(search.trim(), data.sort), { reset: false });
 	}
 
 	async function loadMore() {

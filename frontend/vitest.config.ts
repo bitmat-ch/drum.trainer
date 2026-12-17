@@ -1,13 +1,8 @@
 import { defineConfig } from 'vitest/config';
-import { resolve } from 'path';
 
+// #lib/* resolves through the "imports" field in package.json.
 export default defineConfig({
 	test: {
 		environment: 'node',
-	},
-	resolve: {
-		alias: {
-			$lib: resolve(__dirname, './src/lib'),
-		},
 	},
 });

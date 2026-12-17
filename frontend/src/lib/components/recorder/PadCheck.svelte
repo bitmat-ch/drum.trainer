@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { CircleCheck } from '@lucide/svelte';
-	import { listenToInput, type NoteOn } from '$lib/midi/input';
-	import { noteLabel } from '$lib/drums';
-	import { kitInstrument, type KitProfile } from '$lib/api/kits';
+	import { listenToInput, type NoteOn } from '#lib/midi/input.ts';
+	import { noteLabel } from '#lib/drums.ts';
+	import { kitInstrument, type KitProfile } from '#lib/api/kits.ts';
 
 	let { deviceId, kit = null }: { deviceId: string; kit?: KitProfile | null } = $props();
 

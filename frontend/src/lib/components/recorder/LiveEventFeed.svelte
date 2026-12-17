@@ -1,6 +1,6 @@
 <script lang="ts">
-	import type { RecordedHit } from '$lib/types/session';
-	import { noteLabel } from '$lib/drums';
+	import type { RecordedHit } from '#lib/types/session.ts';
+	import { noteLabel } from '#lib/drums.ts';
 
 	let { hits }: { hits: RecordedHit[] } = $props();
 

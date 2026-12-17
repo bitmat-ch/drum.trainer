@@ -1,7 +1,7 @@
-import { fetchStats } from '$lib/api/stats';
-import { listTracks } from '$lib/api/tracks';
-import { listSessions } from '$lib/api/sessions';
-import { parseTempoFilter } from '$lib/tempo';
+import { fetchStats } from '#lib/api/stats.ts';
+import { listTracks } from '#lib/api/tracks.ts';
+import { listSessions } from '#lib/api/sessions.ts';
+import { parseTempoFilter } from '#lib/tempo.ts';
 import type { PageLoad } from './$types';
 
 export const load: PageLoad = async ({ url }) => {

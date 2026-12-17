@@ -1,7 +1,7 @@
 <script lang="ts">
-	import type { MatchedHit } from '$lib/types/session';
+	import type { MatchedHit } from '#lib/types/session.ts';
 	import * as d3 from 'd3';
-	import { CLOSE_MS, ON_TIME_MS, timingTone, toneColor } from '$lib/score-format';
+	import { CLOSE_MS, ON_TIME_MS, timingTone, toneColor } from '#lib/score-format.ts';
 
 	let { hits = [] }: { hits: MatchedHit[] | null } = $props();
 	const safeHits = $derived(hits ?? []);

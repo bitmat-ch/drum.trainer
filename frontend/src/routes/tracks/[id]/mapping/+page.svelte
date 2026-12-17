@@ -1,11 +1,11 @@
 <script lang="ts">
-	import type { NoteMapping } from '$lib/types/track';
-	import { updateTrackMapping } from '$lib/api/tracks';
-	import { INSTRUMENTS } from '$lib/drums';
+	import type { NoteMapping } from '#lib/types/track.ts';
+	import { updateTrackMapping } from '#lib/api/tracks.ts';
+	import { INSTRUMENTS } from '#lib/drums.ts';
 	import { Check } from '@lucide/svelte';
-	import PageHeader from '$lib/components/ui/PageHeader.svelte';
-	import Button from '$lib/components/ui/Button.svelte';
-	import Notice from '$lib/components/ui/Notice.svelte';
+	import PageHeader from '#lib/components/ui/PageHeader.svelte';
+	import Button from '#lib/components/ui/Button.svelte';
+	import Notice from '#lib/components/ui/Notice.svelte';
 
 	let { data } = $props();
 
