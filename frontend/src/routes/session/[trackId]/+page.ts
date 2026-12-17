@@ -1,6 +1,6 @@
-import { getTrack } from '$lib/api/tracks';
-import { listPilots } from '$lib/api/pilots';
-import { listKits } from '$lib/api/kits';
+import { getTrack } from '#lib/api/tracks.ts';
+import { listPilots } from '#lib/api/pilots.ts';
+import { listKits } from '#lib/api/kits.ts';
 import { error, redirect } from '@sveltejs/kit';
 import type { PageLoad } from './$types';
 

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { Track } from '$lib/types/track';
+	import type { Track } from '#lib/types/track.ts';
 	import TrackCard from './TrackCard.svelte';
 
 	// highlight: folded search words to mark in the track names.

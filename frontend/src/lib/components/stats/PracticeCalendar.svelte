@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { buildCalendar, LEVEL_LIMITS, type CalendarDay, type DayStat } from '$lib/calendar';
+	import { buildCalendar, LEVEL_LIMITS, type CalendarDay, type DayStat } from '#lib/calendar.ts';
 
 	// One tile per day for the past year, darker the longer you played.
 	let { daily }: { daily: DayStat[] } = $props();

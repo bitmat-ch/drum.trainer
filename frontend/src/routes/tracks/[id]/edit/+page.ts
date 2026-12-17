@@ -1,5 +1,5 @@
 import { error, redirect } from '@sveltejs/kit';
-import { getTrack } from '$lib/api/tracks';
+import { getTrack } from '#lib/api/tracks.ts';
 import type { PageLoad } from './$types';
 
 export const load: PageLoad = async ({ params }) => {

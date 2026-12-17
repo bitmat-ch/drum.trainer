@@ -1,24 +1,25 @@
-/// <reference no-default-lib="true"/>
-/// <reference lib="esnext" />
-/// <reference lib="webworker" />
-/// <reference types="@sveltejs/kit" />
-
 // App-shell service worker. SvelteKit registers it automatically.
-// Which requests it handles is decided in $lib/pwa/sw-routing.ts; the API is
+// Which requests it handles is decided in #lib/pwa/sw-routing.ts; the API is
 // never touched, so sign-in, uploads and all data always go to the server.
 
-import { build, files, version } from '$service-worker';
-import { routeRequest } from '$lib/pwa/sw-routing';
-import { stashIncomingFile } from '$lib/pwa/incoming-file';
+import { version } from '$app/env';
+import { assets, immutable } from '$app/manifest';
+import { asset } from '$app/paths';
+import { self as sw } from '$app/service-worker';
+import { routeRequest } from '#lib/pwa/sw-routing.ts';
+import { stashIncomingFile } from '#lib/pwa/incoming-file.ts';
 
-const sw = self as unknown as ServiceWorkerGlobalScope;
+// The manifest paths are relative to the app's root; requests and the cache
+// use absolute paths.
+const build = immutable.map(({ path }) => new URL(path, sw.registration.scope).pathname);
+const files = assets.map(({ path }) => asset(path));
 
 const CACHE = `shell-${version}`;
 // Every SPA route is served the same index.html; it's cached under this key
 // and used when a navigation fails because the network is down.
 const SHELL = '/';
 const ASSETS = [...build, ...files];
-const staticFiles = new Set(files);
+const staticFiles: ReadonlySet<string> = new Set(files);
 
 sw.addEventListener('install', (event) => {
 	event.waitUntil(

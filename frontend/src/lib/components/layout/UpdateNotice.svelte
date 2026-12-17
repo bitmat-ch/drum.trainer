@@ -4,8 +4,8 @@
 	// Hidden during a take so nothing pops up while drumming.
 	import { updated } from '$app/state';
 	import { RefreshCw, X } from '@lucide/svelte';
-	import Button from '$lib/components/ui/Button.svelte';
-	import { focusMode } from '$lib/focus.svelte';
+	import Button from '#lib/components/ui/Button.svelte';
+	import { focusMode } from '#lib/focus.svelte.ts';
 
 	let dismissed = $state(false);
 </script>

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { describeTempo, formatTempo, tempoKind } from '$lib/tempo';
+	import { describeTempo, formatTempo, tempoKind } from '#lib/tempo.ts';
 
 	// Tempo of a take as a small badge; highlighted when it isn't the original tempo.
 	let { percent, practiceBpm = null }: { percent: number | null | undefined; practiceBpm?: number | null } = $props();

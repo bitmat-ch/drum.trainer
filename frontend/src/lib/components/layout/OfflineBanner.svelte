@@ -2,7 +2,7 @@
 	// A thin bar while the browser reports no network. Recording still works
 	// offline; signing in, the library and saving takes don't.
 	import { WifiOff } from '@lucide/svelte';
-	import { focusMode } from '$lib/focus.svelte';
+	import { focusMode } from '#lib/focus.svelte.ts';
 
 	let online = $state(typeof navigator === 'undefined' ? true : navigator.onLine);
 </script>

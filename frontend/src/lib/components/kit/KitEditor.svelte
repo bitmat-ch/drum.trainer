@@ -1,12 +1,12 @@
 <script lang="ts">
 	import { Trash, Save } from '@lucide/svelte';
-	import { createKit, setKitMix, updateKit, type KitProfile } from '$lib/api/kits';
-	import VolumeSlider from '$lib/components/ui/VolumeSlider.svelte';
-	import { listenToInput } from '$lib/midi/input';
-	import { INSTRUMENTS, drumGroup, noteLabel } from '$lib/drums';
-	import MidiDeviceSelector from '$lib/components/recorder/MidiDeviceSelector.svelte';
-	import Button from '$lib/components/ui/Button.svelte';
-	import Notice from '$lib/components/ui/Notice.svelte';
+	import { createKit, setKitMix, updateKit, type KitProfile } from '#lib/api/kits.ts';
+	import VolumeSlider from '#lib/components/ui/VolumeSlider.svelte';
+	import { listenToInput } from '#lib/midi/input.ts';
+	import { INSTRUMENTS, drumGroup, noteLabel } from '#lib/drums.ts';
+	import MidiDeviceSelector from '#lib/components/recorder/MidiDeviceSelector.svelte';
+	import Button from '#lib/components/ui/Button.svelte';
+	import Notice from '#lib/components/ui/Notice.svelte';
 
 	let {
 		kit = null,

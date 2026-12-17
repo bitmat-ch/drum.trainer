@@ -1,5 +1,5 @@
-import type { NoteMapping } from '$lib/types/track';
-import { drumGroup } from '$lib/drums';
+import type { NoteMapping } from '#lib/types/track.ts';
+import { drumGroup } from '#lib/drums.ts';
 import { apiFetch } from './client';
 
 /** How the pads of the user's e-drum kit map to instruments. */

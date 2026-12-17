@@ -1,13 +1,13 @@
 <script lang="ts">
 	import { Pencil, Trash } from '@lucide/svelte';
-	import { createTag, deleteTag, updateTag, type Tag } from '$lib/api/tags';
-	import PageHeader from '$lib/components/ui/PageHeader.svelte';
-	import Card from '$lib/components/ui/Card.svelte';
-	import Button from '$lib/components/ui/Button.svelte';
-	import ConfirmDialog from '$lib/components/ui/ConfirmDialog.svelte';
-	import EmptyState from '$lib/components/ui/EmptyState.svelte';
-	import TagChip from '$lib/components/tags/TagChip.svelte';
-	import ColorSwatches from '$lib/components/tags/ColorSwatches.svelte';
+	import { createTag, deleteTag, updateTag, type Tag } from '#lib/api/tags.ts';
+	import PageHeader from '#lib/components/ui/PageHeader.svelte';
+	import Card from '#lib/components/ui/Card.svelte';
+	import Button from '#lib/components/ui/Button.svelte';
+	import ConfirmDialog from '#lib/components/ui/ConfirmDialog.svelte';
+	import EmptyState from '#lib/components/ui/EmptyState.svelte';
+	import TagChip from '#lib/components/tags/TagChip.svelte';
+	import ColorSwatches from '#lib/components/tags/ColorSwatches.svelte';
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();

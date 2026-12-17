@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { beforeNavigate, goto } from '$app/navigation';
 	import { Minus, Plus, Redo2, Save, Trash, Undo2 } from '@lucide/svelte';
-	import { replaceTrackNotes } from '$lib/api/tracks';
-	import { NAMED_NOTES, noteLabel } from '$lib/drums';
+	import { replaceTrackNotes } from '#lib/api/tracks.ts';
+	import { NAMED_NOTES, noteLabel } from '#lib/drums.ts';
 	import {
 		DIVISIONS,
 		History,
@@ -17,15 +17,15 @@
 		type Division,
 		type EditorNote,
 		type NoteAction
-	} from '$lib/editor/notes';
-	import PageHeader from '$lib/components/ui/PageHeader.svelte';
-	import Card from '$lib/components/ui/Card.svelte';
-	import Button from '$lib/components/ui/Button.svelte';
-	import Notice from '$lib/components/ui/Notice.svelte';
-	import VolumeSlider from '$lib/components/ui/VolumeSlider.svelte';
-	import PlayButton from '$lib/components/PlayButton.svelte';
-	import BulkReplace from '$lib/components/editor/BulkReplace.svelte';
-	import NoteGrid from '$lib/components/editor/NoteGrid.svelte';
+	} from '#lib/editor/notes.ts';
+	import PageHeader from '#lib/components/ui/PageHeader.svelte';
+	import Card from '#lib/components/ui/Card.svelte';
+	import Button from '#lib/components/ui/Button.svelte';
+	import Notice from '#lib/components/ui/Notice.svelte';
+	import VolumeSlider from '#lib/components/ui/VolumeSlider.svelte';
+	import PlayButton from '#lib/components/PlayButton.svelte';
+	import BulkReplace from '#lib/components/editor/BulkReplace.svelte';
+	import NoteGrid from '#lib/components/editor/NoteGrid.svelte';
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
@@ -193,6 +193,7 @@
 	}
 
 	beforeNavigate((nav) => {
+		if (nav.shallow && nav.type === 'goto') return;
 		if (dirty && !saving && !confirm('You have unsaved changes. Leave the editor anyway?')) nav.cancel();
 	});
 

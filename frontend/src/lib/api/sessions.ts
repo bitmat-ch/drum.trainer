@@ -1,5 +1,5 @@
-import type { SessionSummary, SessionWithScore, SubmitSessionRequest } from '$lib/types/session';
-import { tempoRange, type TempoFilter } from '$lib/tempo';
+import type { SessionSummary, SessionWithScore, SubmitSessionRequest } from '#lib/types/session.ts';
+import { tempoRange, type TempoFilter } from '#lib/tempo.ts';
 import { apiFetch } from './client';
 
 export async function submitSession(req: SubmitSessionRequest): Promise<SessionWithScore> {

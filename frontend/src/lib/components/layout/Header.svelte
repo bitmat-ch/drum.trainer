@@ -2,8 +2,8 @@
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
 	import { Library, ChartLine, LogOut, Menu, X, SlidersHorizontal, Flag, Compass } from '@lucide/svelte';
-	import { logout, type AuthUser } from '$lib/api/auth';
-	import ThemeToggle from '$lib/components/ui/ThemeToggle.svelte';
+	import { logout, type AuthUser } from '#lib/api/auth.ts';
+	import ThemeToggle from '#lib/components/ui/ThemeToggle.svelte';
 
 	let { user }: { user: AuthUser } = $props();
 

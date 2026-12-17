@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { Minus, Plus, RotateCcw, Square, Timer } from '@lucide/svelte';
-	import { createMetronome, type Metronome } from '$lib/midi/metronome';
-	import { metronomeGain } from '$lib/audio/session-mix.svelte';
+	import { createMetronome, type Metronome } from '#lib/midi/metronome.ts';
+	import { metronomeGain } from '#lib/audio/session-mix.svelte.ts';
 
 	let {
 		initialBpm = 120,

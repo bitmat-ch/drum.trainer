@@ -1,12 +1,12 @@
 <script lang="ts">
-	import { invalidateAll } from '$app/navigation';
+	import { refreshAll } from '$app/navigation';
 	import { ExternalLink } from '@lucide/svelte';
-	import { disableTrack, rejectReport, restoreTrack, type AdminReport } from '$lib/api/reports';
-	import PageHeader from '$lib/components/ui/PageHeader.svelte';
-	import Card from '$lib/components/ui/Card.svelte';
-	import Button from '$lib/components/ui/Button.svelte';
-	import EmptyState from '$lib/components/ui/EmptyState.svelte';
-	import Notice from '$lib/components/ui/Notice.svelte';
+	import { disableTrack, rejectReport, restoreTrack, type AdminReport } from '#lib/api/reports.ts';
+	import PageHeader from '#lib/components/ui/PageHeader.svelte';
+	import Card from '#lib/components/ui/Card.svelte';
+	import Button from '#lib/components/ui/Button.svelte';
+	import EmptyState from '#lib/components/ui/EmptyState.svelte';
+	import Notice from '#lib/components/ui/Notice.svelte';
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
@@ -57,7 +57,7 @@
 				message = `Restored “${r.track_name}” (${res.tracks_affected} ${res.tracks_affected === 1 ? 'track' : 'tracks'}).`;
 			}
 			active = null;
-			await invalidateAll();
+			await refreshAll();
 		} catch (e: unknown) {
 			error = e instanceof Error ? e.message : 'Something went wrong.';
 		} finally {

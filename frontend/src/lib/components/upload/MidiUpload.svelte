@@ -1,10 +1,10 @@
 <script lang="ts">
 	import { untrack } from 'svelte';
 	import { RotateCcw, Upload } from '@lucide/svelte';
-	import { uploadTrack } from '$lib/api/tracks';
-	import type { TrackWithNotes } from '$lib/types/track';
-	import Button from '$lib/components/ui/Button.svelte';
-	import Notice from '$lib/components/ui/Notice.svelte';
+	import { uploadTrack } from '#lib/api/tracks.ts';
+	import type { TrackWithNotes } from '#lib/types/track.ts';
+	import Button from '#lib/components/ui/Button.svelte';
+	import Notice from '#lib/components/ui/Notice.svelte';
 
 	let {
 		onUploaded,

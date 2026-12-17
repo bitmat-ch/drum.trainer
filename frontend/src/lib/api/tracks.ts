@@ -1,4 +1,4 @@
-import type { Track, TrackWithNotes, NoteMapping } from '$lib/types/track';
+import type { Track, TrackWithNotes, NoteMapping } from '#lib/types/track.ts';
 import { apiFetch } from './client';
 
 export async function listTracks(): Promise<Track[]> {

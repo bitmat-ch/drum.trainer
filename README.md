@@ -270,7 +270,7 @@ npm test
 
 | Layer | Technology |
 |---|---|
-| Frontend | SvelteKit 2 + Svelte 5, Tailwind CSS 4, D3 |
+| Frontend | SvelteKit 3 + Svelte 5, Tailwind CSS 4, D3 |
 | Backend | Go 1.24, chi router |
 | Database | PostgreSQL (production) or SQLite (development) |
 | Auth | OAuth 2.0 via Google / GitHub, server-side session cookie |

@@ -1,5 +1,5 @@
 import { error } from '@sveltejs/kit';
-import { getExplore, type ExploreSort } from '$lib/api/sharing';
+import { getExplore, type ExploreSort } from '#lib/api/sharing.ts';
 import type { PageLoad } from './$types';
 
 export const load: PageLoad = async ({ url }) => {

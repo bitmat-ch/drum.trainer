@@ -1,12 +1,12 @@
 <script lang="ts">
 	import { Clock, Gauge, Globe, Link2, Play } from '@lucide/svelte';
-	import type { Track } from '$lib/types/track';
-	import Button from '$lib/components/ui/Button.svelte';
-	import Sparkline from '$lib/components/charts/Sparkline.svelte';
-	import TagChip from '$lib/components/tags/TagChip.svelte';
-	import { formatPercent, formatRelativeDate, hitRateTone, toneText } from '$lib/score-format';
+	import type { Track } from '#lib/types/track.ts';
+	import Button from '#lib/components/ui/Button.svelte';
+	import Sparkline from '#lib/components/charts/Sparkline.svelte';
+	import TagChip from '#lib/components/tags/TagChip.svelte';
+	import { formatPercent, formatRelativeDate, hitRateTone, toneText } from '#lib/score-format.ts';
 
-	import { highlight as highlightParts } from '$lib/library-filter';
+	import { highlight as highlightParts } from '#lib/library-filter.ts';
 
 	let { track, highlight = [] }: { track: Track; highlight?: string[] } = $props();
 	const nameParts = $derived(highlightParts(track.name, highlight));

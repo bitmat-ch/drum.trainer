@@ -104,6 +104,6 @@ export interface PublicTrack {
 export interface TagRef {
 	id: number;
 	name: string;
-	/** A key of TAG_COLORS in $lib/tag-colors. */
+	/** A key of TAG_COLORS in #lib/tag-colors. */
 	color: string;
 }

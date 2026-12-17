@@ -1,13 +1,13 @@
 <script lang="ts">
 	import { Drum, Pencil, Plus, Trash, CircleCheck } from '@lucide/svelte';
-	import { deleteKit, setActiveKit, type KitProfile } from '$lib/api/kits';
-	import PageHeader from '$lib/components/ui/PageHeader.svelte';
-	import Card from '$lib/components/ui/Card.svelte';
-	import Button from '$lib/components/ui/Button.svelte';
-	import Notice from '$lib/components/ui/Notice.svelte';
-	import EmptyState from '$lib/components/ui/EmptyState.svelte';
-	import ConfirmDialog from '$lib/components/ui/ConfirmDialog.svelte';
-	import KitEditor from '$lib/components/kit/KitEditor.svelte';
+	import { deleteKit, setActiveKit, type KitProfile } from '#lib/api/kits.ts';
+	import PageHeader from '#lib/components/ui/PageHeader.svelte';
+	import Card from '#lib/components/ui/Card.svelte';
+	import Button from '#lib/components/ui/Button.svelte';
+	import Notice from '#lib/components/ui/Notice.svelte';
+	import EmptyState from '#lib/components/ui/EmptyState.svelte';
+	import ConfirmDialog from '#lib/components/ui/ConfirmDialog.svelte';
+	import KitEditor from '#lib/components/kit/KitEditor.svelte';
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();

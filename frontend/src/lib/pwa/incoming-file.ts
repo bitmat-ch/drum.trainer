@@ -46,14 +46,15 @@ export async function takeIncomingFile(
 type LaunchParams = { files?: readonly FileSystemFileHandle[] };
 type LaunchQueue = { setConsumer(consumer: (params: LaunchParams) => void): void };
 
-/** Parks a file the app was launched with. Call once, early, on every page. */
+/** Parks a file the app was launched with. Call once, early, on every page.
+ * (globalThis, not window: the service worker shares this module.) */
 export function captureLaunchedFile() {
-	const queue = (window as Window & { launchQueue?: LaunchQueue }).launchQueue;
+	const queue = (globalThis as typeof globalThis & { launchQueue?: LaunchQueue }).launchQueue;
 	if (!queue) return;
 	queue.setConsumer(async ({ files }) => {
 		const handle = files?.[0];
 		if (!handle) return;
 		await stashIncomingFile(await handle.getFile());
-		window.dispatchEvent(new Event(INCOMING_EVENT));
+		globalThis.dispatchEvent(new Event(INCOMING_EVENT));
 	});
 }

@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { createPlayer, type PlayableHit } from '$lib/midi/player';
-	import type { Metronome } from '$lib/midi/metronome';
+	import { createPlayer, type PlayableHit } from '#lib/midi/player.ts';
+	import type { Metronome } from '#lib/midi/metronome.ts';
 	import { Play, Square, LoaderCircle } from '@lucide/svelte';
 
 	let {

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { WeekStat } from '$lib/api/stats';
+	import type { WeekStat } from '#lib/api/stats.ts';
 
 	type Bar = { week_start: string; value: number };
 

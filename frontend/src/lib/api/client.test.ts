@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { apiFetch, ApiError, isNetworkError, NETWORK_ERROR_STATUS, OFFLINE_MESSAGE } from '$lib/api/client';
+import { apiFetch, ApiError, isNetworkError, NETWORK_ERROR_STATUS, OFFLINE_MESSAGE } from '#lib/api/client.ts';
 
 describe('apiFetch', () => {
 	beforeEach(() => {

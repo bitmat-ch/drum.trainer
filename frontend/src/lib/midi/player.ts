@@ -1,4 +1,4 @@
-import { drumGroup } from '$lib/drums';
+import { drumGroup } from '#lib/drums.ts';
 
 export interface PlayableHit {
 	note_number: number;

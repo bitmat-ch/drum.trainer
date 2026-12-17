@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { RefreshCw } from '@lucide/svelte';
-	import { listMidiInputs, type MidiDevice } from '$lib/midi/recorder';
-	import { watchDevices } from '$lib/midi/input';
-	import Notice from '$lib/components/ui/Notice.svelte';
-	import Button from '$lib/components/ui/Button.svelte';
+	import { listMidiInputs, type MidiDevice } from '#lib/midi/recorder.ts';
+	import { watchDevices } from '#lib/midi/input.ts';
+	import Notice from '#lib/components/ui/Notice.svelte';
+	import Button from '#lib/components/ui/Button.svelte';
 
 	const STORAGE_KEY = 'drum-trainer:default-midi-device';
 

@@ -1,18 +1,18 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
 	import { ChevronRight, Flame, ListMusic } from '@lucide/svelte';
-	import { listSessions } from '$lib/api/sessions';
-	import PageHeader from '$lib/components/ui/PageHeader.svelte';
-	import Card from '$lib/components/ui/Card.svelte';
-	import Button from '$lib/components/ui/Button.svelte';
-	import EmptyState from '$lib/components/ui/EmptyState.svelte';
-	import AccuracyChart from '$lib/components/charts/AccuracyChart.svelte';
-	import WeeklyBars from '$lib/components/stats/WeeklyBars.svelte';
-	import PracticeCalendar from '$lib/components/stats/PracticeCalendar.svelte';
-	import TempoBadge from '$lib/components/results/TempoBadge.svelte';
-	import { TEMPO_FILTERS, matchesTempo, type TempoFilter } from '$lib/tempo';
-	import { formatOffset, formatPercent, hitRateTone, timingTone, toneText } from '$lib/score-format';
-	import type { SessionSummary } from '$lib/types/session';
+	import { listSessions } from '#lib/api/sessions.ts';
+	import PageHeader from '#lib/components/ui/PageHeader.svelte';
+	import Card from '#lib/components/ui/Card.svelte';
+	import Button from '#lib/components/ui/Button.svelte';
+	import EmptyState from '#lib/components/ui/EmptyState.svelte';
+	import AccuracyChart from '#lib/components/charts/AccuracyChart.svelte';
+	import WeeklyBars from '#lib/components/stats/WeeklyBars.svelte';
+	import PracticeCalendar from '#lib/components/stats/PracticeCalendar.svelte';
+	import TempoBadge from '#lib/components/results/TempoBadge.svelte';
+	import { TEMPO_FILTERS, matchesTempo, type TempoFilter } from '#lib/tempo.ts';
+	import { formatOffset, formatPercent, hitRateTone, timingTone, toneText } from '#lib/score-format.ts';
+	import type { SessionSummary } from '#lib/types/session.ts';
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
@@ -68,7 +68,7 @@
 		const params = new URLSearchParams();
 		if (track) params.set('track', String(track));
 		if (tempo !== 'all') params.set('tempo', tempo);
-		goto(params.size ? `/progress?${params}` : '/progress', { keepFocus: true, noScroll: true });
+		goto(params.size ? `/progress?${params}` : '/progress', { reset: false });
 		if (track) chartTrackId = track;
 	}
 

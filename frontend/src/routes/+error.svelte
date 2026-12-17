@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import { invalidateAll } from '$app/navigation';
+	import { refreshAll } from '$app/navigation';
 	import { CircleAlert, RotateCcw, WifiOff } from '@lucide/svelte';
-	import Button from '$lib/components/ui/Button.svelte';
-	import EmptyState from '$lib/components/ui/EmptyState.svelte';
+	import Button from '#lib/components/ui/Button.svelte';
+	import EmptyState from '#lib/components/ui/EmptyState.svelte';
 
 	const offline = $derived(page.error?.offline === true);
 	let retrying = $state(false);
@@ -12,7 +12,7 @@
 		retrying = true;
 		try {
 			// Rerun every load function; a working connection replaces this page.
-			await invalidateAll();
+			await refreshAll();
 		} finally {
 			retrying = false;
 		}

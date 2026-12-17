@@ -1,19 +1,19 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
 	import { Play, SlidersHorizontal, Trash, ChevronRight, Share2, Download, PencilRuler, Pencil } from '@lucide/svelte';
-	import { deleteTrack, renameTrack, trackExportUrl, trackFileUrl } from '$lib/api/tracks';
-	import TagPicker from '$lib/components/tags/TagPicker.svelte';
-	import PageHeader from '$lib/components/ui/PageHeader.svelte';
-	import Card from '$lib/components/ui/Card.svelte';
-	import Button from '$lib/components/ui/Button.svelte';
-	import EmptyState from '$lib/components/ui/EmptyState.svelte';
-	import ConfirmDialog from '$lib/components/ui/ConfirmDialog.svelte';
-	import Notice from '$lib/components/ui/Notice.svelte';
-	import BackingTracks from '$lib/components/tracks/BackingTracks.svelte';
-	import ShareDialog from '$lib/components/tracks/ShareDialog.svelte';
-	import AccuracyChart from '$lib/components/charts/AccuracyChart.svelte';
-	import TempoBadge from '$lib/components/results/TempoBadge.svelte';
-	import { TEMPO_FILTERS, matchesTempo, type TempoFilter } from '$lib/tempo';
+	import { deleteTrack, renameTrack, trackExportUrl, trackFileUrl } from '#lib/api/tracks.ts';
+	import TagPicker from '#lib/components/tags/TagPicker.svelte';
+	import PageHeader from '#lib/components/ui/PageHeader.svelte';
+	import Card from '#lib/components/ui/Card.svelte';
+	import Button from '#lib/components/ui/Button.svelte';
+	import EmptyState from '#lib/components/ui/EmptyState.svelte';
+	import ConfirmDialog from '#lib/components/ui/ConfirmDialog.svelte';
+	import Notice from '#lib/components/ui/Notice.svelte';
+	import BackingTracks from '#lib/components/tracks/BackingTracks.svelte';
+	import ShareDialog from '#lib/components/tracks/ShareDialog.svelte';
+	import AccuracyChart from '#lib/components/charts/AccuracyChart.svelte';
+	import TempoBadge from '#lib/components/results/TempoBadge.svelte';
+	import { TEMPO_FILTERS, matchesTempo, type TempoFilter } from '#lib/tempo.ts';
 	import {
 		formatOffset,
 		formatPercent,
@@ -21,7 +21,7 @@
 		hitRateTone,
 		timingTone,
 		toneText
-	} from '$lib/score-format';
+	} from '#lib/score-format.ts';
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();

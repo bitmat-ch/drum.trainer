@@ -2,8 +2,8 @@
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
 	import { PencilRuler, Plus, Search, Tags, X } from '@lucide/svelte';
-	import TagChip from '$lib/components/tags/TagChip.svelte';
-	import EmptyState from '$lib/components/ui/EmptyState.svelte';
+	import TagChip from '#lib/components/tags/TagChip.svelte';
+	import EmptyState from '#lib/components/ui/EmptyState.svelte';
 	import {
 		SORTS,
 		filterFromParams,
@@ -12,15 +12,15 @@
 		parseQuery,
 		type LibraryFilter,
 		type LibrarySort
-	} from '$lib/library-filter';
-	import MidiUpload from '$lib/components/upload/MidiUpload.svelte';
-	import { INCOMING_EVENT, takeIncomingFile } from '$lib/pwa/incoming-file';
-	import TrackList from '$lib/components/tracks/TrackList.svelte';
-	import PageHeader from '$lib/components/ui/PageHeader.svelte';
-	import Button from '$lib/components/ui/Button.svelte';
-	import Card from '$lib/components/ui/Card.svelte';
-	import SetupChecklist from '$lib/components/onboarding/SetupChecklist.svelte';
-	import type { Track, TrackWithNotes } from '$lib/types/track';
+	} from '#lib/library-filter.ts';
+	import MidiUpload from '#lib/components/upload/MidiUpload.svelte';
+	import { INCOMING_EVENT, takeIncomingFile } from '#lib/pwa/incoming-file.ts';
+	import TrackList from '#lib/components/tracks/TrackList.svelte';
+	import PageHeader from '#lib/components/ui/PageHeader.svelte';
+	import Button from '#lib/components/ui/Button.svelte';
+	import Card from '#lib/components/ui/Card.svelte';
+	import SetupChecklist from '#lib/components/onboarding/SetupChecklist.svelte';
+	import type { Track, TrackWithNotes } from '#lib/types/track.ts';
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
@@ -56,7 +56,7 @@
 	function update(next: Partial<LibraryFilter>) {
 		const params = filterToParams({ ...filter, q: query, ...next });
 		writtenQ = params.get('q') ?? '';
-		goto(params.size ? `/?${params}` : '/', { replaceState: true, keepFocus: true, noScroll: true });
+		goto(params.size ? `/?${params}` : '/', { replace: true, reset: false });
 	}
 	function toggleTag(id: number) {
 		update({ tagIds: filter.tagIds.includes(id) ? filter.tagIds.filter((t) => t !== id) : [...filter.tagIds, id] });
@@ -81,7 +81,7 @@
 	}
 
 	// A MIDI file opened with or shared to the installed app (see
-	// $lib/pwa/incoming-file): show the upload card and upload it.
+	// #lib/pwa/incoming-file): show the upload card and upload it.
 	let incomingFile = $state<File | null>(null);
 	async function checkIncoming() {
 		const file = await takeIncomingFile().catch(() => null);

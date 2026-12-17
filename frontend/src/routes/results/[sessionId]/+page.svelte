@@ -1,14 +1,14 @@
 <script lang="ts">
-	import ScoreSummary from '$lib/components/results/ScoreSummary.svelte';
-	import InstrumentTable from '$lib/components/results/InstrumentTable.svelte';
-	import TimingHistogram from '$lib/components/results/TimingHistogram.svelte';
-	import TimelineView from '$lib/components/results/TimelineView.svelte';
-	import PlayButton from '$lib/components/PlayButton.svelte';
-	import PageHeader from '$lib/components/ui/PageHeader.svelte';
-	import Button from '$lib/components/ui/Button.svelte';
-	import Card from '$lib/components/ui/Card.svelte';
+	import ScoreSummary from '#lib/components/results/ScoreSummary.svelte';
+	import InstrumentTable from '#lib/components/results/InstrumentTable.svelte';
+	import TimingHistogram from '#lib/components/results/TimingHistogram.svelte';
+	import TimelineView from '#lib/components/results/TimelineView.svelte';
+	import PlayButton from '#lib/components/PlayButton.svelte';
+	import PageHeader from '#lib/components/ui/PageHeader.svelte';
+	import Button from '#lib/components/ui/Button.svelte';
+	import Card from '#lib/components/ui/Card.svelte';
 	import { RotateCcw, Turtle } from '@lucide/svelte';
-	import { summarizeTake } from '$lib/score-format';
+	import { summarizeTake } from '#lib/score-format.ts';
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();

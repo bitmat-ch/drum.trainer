@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { Track } from '$lib/types/track';
+import type { Track } from '#lib/types/track.ts';
 import { filterFromParams, filterToParams, filterTracks, fold, highlight, parseQuery } from './library-filter';
 
 const warm = { id: 1, name: 'Warm-up', color: 'teal' };

@@ -1,11 +1,11 @@
 <script lang="ts">
 	import { Timer, Volume2, VolumeX } from '@lucide/svelte';
-	import type { PilotPlayer } from '$lib/audio/PilotPlayer';
-	import type { PilotTrack } from '$lib/api/pilots';
-	import { levelToGain } from '$lib/audio/mix';
-	import { sessionMix } from '$lib/audio/session-mix.svelte';
-	import VolumeSlider from '$lib/components/ui/VolumeSlider.svelte';
-	import Button from '$lib/components/ui/Button.svelte';
+	import type { PilotPlayer } from '#lib/audio/PilotPlayer.ts';
+	import type { PilotTrack } from '#lib/api/pilots.ts';
+	import { levelToGain } from '#lib/audio/mix.ts';
+	import { sessionMix } from '#lib/audio/session-mix.svelte.ts';
+	import VolumeSlider from '#lib/components/ui/VolumeSlider.svelte';
+	import Button from '#lib/components/ui/Button.svelte';
 
 	// Levels for the metronome and the backing tracks ("pilot tracks" in the
 	// API). They work during a take too: the metronome reads sessionMix for each

@@ -1,10 +1,10 @@
 <script lang="ts">
-	import Button from '$lib/components/ui/Button.svelte';
-	import Notice from '$lib/components/ui/Notice.svelte';
-	import { listenToInput } from '$lib/midi/input';
-	import { playClick } from '$lib/midi/metronome';
-	import { audioTimeToPerfMs, computeCalibration, type CalibrationResult } from '$lib/midi/timing';
-	import { practiceSettings } from '$lib/practice-settings.svelte';
+	import Button from '#lib/components/ui/Button.svelte';
+	import Notice from '#lib/components/ui/Notice.svelte';
+	import { listenToInput } from '#lib/midi/input.ts';
+	import { playClick } from '#lib/midi/metronome.ts';
+	import { audioTimeToPerfMs, computeCalibration, type CalibrationResult } from '#lib/midi/timing.ts';
+	import { practiceSettings } from '#lib/practice-settings.svelte.ts';
 
 	let { open = $bindable(false), deviceId }: { open?: boolean; deviceId: string } = $props();
 

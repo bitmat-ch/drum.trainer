@@ -1,4 +1,4 @@
-import { pilotAudioUrl } from '$lib/api/pilots';
+import { pilotAudioUrl } from '#lib/api/pilots.ts';
 
 interface PilotState {
 	id: number;

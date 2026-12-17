@@ -12,7 +12,7 @@
  * Components use these names (bg-card, text-fg-muted, border-line, …) instead
  * of raw palette colours, so a single [data-theme] attribute on <html>
  * switches the whole app between light and dark. The attribute is set before
- * first paint by the inline script in app.html (see $lib/theme.svelte.ts).
+ * first paint by the inline script in app.html (see #lib/theme.svelte.ts).
  *
  * Charts (SVG) read the same variables via style:fill / style:stroke.
  */

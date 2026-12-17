@@ -1,4 +1,4 @@
-import type { TagRef } from '$lib/types/track';
+import type { TagRef } from '#lib/types/track.ts';
 import { apiFetch } from './client';
 
 export interface Tag extends TagRef {

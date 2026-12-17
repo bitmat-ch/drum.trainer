@@ -1,6 +1,6 @@
-import { getSession } from '$lib/api/sessions';
-import { getTrack } from '$lib/api/tracks';
-import { listSessions } from '$lib/api/sessions';
+import { getSession } from '#lib/api/sessions.ts';
+import { getTrack } from '#lib/api/tracks.ts';
+import { listSessions } from '#lib/api/sessions.ts';
 import { error } from '@sveltejs/kit';
 import type { PageLoad } from './$types';
 

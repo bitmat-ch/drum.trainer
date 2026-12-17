@@ -1,7 +1,7 @@
 // Search, tag filter and sort for the library. Runs in the browser: the whole
 // library is already loaded, so results update instantly while typing.
 
-import type { Track } from '$lib/types/track';
+import type { Track } from '#lib/types/track.ts';
 
 export type LibrarySort = 'newest' | 'name' | 'recent' | 'most';
 
@@ -90,7 +90,7 @@ export function highlight(text: string, words: string[]): { text: string; match:
 }
 
 /** Reads the filter from the URL (`?q=…&tag=1&tag=2&sort=name`). */
-export function filterFromParams(params: URLSearchParams): LibraryFilter {
+export function filterFromParams(params: Pick<URLSearchParams, 'get' | 'getAll'>): LibraryFilter {
 	const sort = params.get('sort');
 	return {
 		q: params.get('q') ?? '',

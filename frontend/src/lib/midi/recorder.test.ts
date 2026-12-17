@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { createRecorder } from '$lib/midi/recorder';
-import { resetMidiAccessForTests } from '$lib/midi/input';
+import { createRecorder } from '#lib/midi/recorder.ts';
+import { resetMidiAccessForTests } from '#lib/midi/input.ts';
 
 // --- Mock Web MIDI API ---
 
