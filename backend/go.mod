@@ -1,12 +1,12 @@
 module github.com/simu/drum-trainer/backend
 
-go 1.24.2
+go 1.25.0
 
 require (
 	github.com/go-chi/chi/v5 v5.2.5
 	github.com/go-chi/cors v1.2.2
 	github.com/go-chi/httprate v0.15.0
-	github.com/jackc/pgx/v5 v5.8.0
+	github.com/jackc/pgx/v5 v5.9.2
 	gitlab.com/gomidi/midi/v2 v2.3.22
 	golang.org/x/oauth2 v0.35.0
 	modernc.org/sqlite v1.46.1
