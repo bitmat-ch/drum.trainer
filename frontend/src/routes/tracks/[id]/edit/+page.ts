@@ -1,6 +1,7 @@
 import { error, redirect } from '@sveltejs/kit';
 import { getTrack } from '#lib/api/tracks.ts';
 import type { PageLoad } from './$types';
+import { loadError } from '#lib/api/load-error.ts';
 
 export const load: PageLoad = async ({ params }) => {
 	const id = Number(params.id);
@@ -9,8 +10,7 @@ export const load: PageLoad = async ({ params }) => {
 	try {
 		track = await getTrack(id);
 	} catch (e: unknown) {
-		const status = (e as { status?: number })?.status ?? 500;
-		error(status, status === 404 ? 'Track not found' : 'Failed to load track');
+		loadError(e, 'Failed to load track', 'Track not found');
 	}
 	// Removed tracks have no notes; the track page explains why.
 	if (track.disabled) redirect(303, `/tracks/${id}`);

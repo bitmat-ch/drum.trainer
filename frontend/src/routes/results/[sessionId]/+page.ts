@@ -3,6 +3,7 @@ import { getTrack } from '#lib/api/tracks.ts';
 import { listSessions } from '#lib/api/sessions.ts';
 import { error } from '@sveltejs/kit';
 import type { PageLoad } from './$types';
+import { loadError } from '#lib/api/load-error.ts';
 
 export const load: PageLoad = async ({ params }) => {
 	const id = parseInt(params.sessionId, 10);
@@ -18,7 +19,6 @@ export const load: PageLoad = async ({ params }) => {
 		const bestBefore = earlier.length ? Math.max(...earlier.map((s) => s.hit_rate)) : null;
 		return { sessionResult, track, previous, bestBefore };
 	} catch (e: unknown) {
-		const status = (e as { status?: number })?.status ?? 500;
-		error(status, status === 404 ? 'Session not found' : 'Failed to load results');
+		loadError(e, 'Failed to load results', 'Session not found');
 	}
 };
