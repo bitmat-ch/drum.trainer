@@ -2,10 +2,9 @@ name: Build images
 
 # Reusable workflow: builds and pushes the backend and frontend images.
 #
-# Called by docker.yml for pushes to main (tags: latest, <sha>) and for v* tags
-# (tags: 1.2.3, 1.2, 1, <sha>). release.yml pushes its tag with RELEASE_TOKEN,
-# so the tag push triggers docker.yml. `ref` builds a ref other than the
-# triggering one.
+# Called by docker.yml for pushes to main (tags: latest, <sha>) and by
+# release-please.yml for releases (tags: 1.2.3, 1.2, 1, <sha>), which passes the
+# release tag as `ref`.
 on:
   workflow_call:
     inputs:

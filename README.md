@@ -281,25 +281,11 @@ Migrations run automatically on startup. Both SQLite and PostgreSQL migration se
 
 ## Releasing a New Version
 
-Releases are one click: **Actions → Release → Run workflow** on `main`, or from a terminal:
+[release-please](https://github.com/googleapis/release-please) keeps a release PR open with the next version and the changelog. Merging it creates the tag and the [GitHub release](https://github.com/bitmat-ch/drum.trainer/releases); the versioned images (`ghcr.io/bitmat-ch/drum-trainer-backend` and `ghcr.io/bitmat-ch/drum-trainer-frontend`) follow a few minutes later.
 
-```bash
-gh workflow run release.yml
-```
+Start commit messages and PR titles with a [Conventional Commits](https://www.conventionalcommits.org/) prefix, so the change is picked up: `fix: …` raises the patch version, `feat: …` the minor version. Others, such as `docs:`, `ci:` or `chore:`, do not trigger a release, and messages without a prefix are ignored.
 
-The [Release workflow](.github/workflows/release.yml):
-
-1. Runs all tests.
-2. Picks the next version from the commits since the last release, using [git-cliff](https://git-cliff.org) and [`cliff.toml`](cliff.toml): commits starting with *Add*, *Implement*, *Support*, … bump the minor version, a commit containing *BREAKING* bumps the major version, everything else bumps the patch version. Choose `patch`, `minor` or `major` in the run form to override.
-3. Regenerates [`CHANGELOG.md`](CHANGELOG.md), commits it to `main` and tags the commit (e.g. `v1.2.3`).
-4. Creates a [GitHub Release](https://github.com/bitmat-ch/drum.trainer/releases) with the notes for that version.
-5. Builds and pushes versioned images to the GitHub Container Registry (`ghcr.io/bitmat-ch/drum-trainer-backend` and `ghcr.io/bitmat-ch/drum-trainer-frontend`).
-
-Release notes are built from commit subjects, so a clear first line ("Add count-in before recording", "Fix tom mapping") is all that's needed. Preview what the next release would contain:
-
-```bash
-npx git-cliff@2.14.2 --unreleased --bump
-```
+To release a specific version, add a line `Release-As: 1.2.3` to the end of a commit message on `main`.
 
 Each release produces these image tags for both images:
 
